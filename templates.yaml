@@ -231,15 +231,6 @@
   trigger:
     - platform: time_pattern
       seconds: "/10"
-- sensor:
-    - name: Online devices
-      state: |
-        {{ expand(integration_entities('unifi')) | selectattr('entity_id', 'match', '^device_tracker.*') | selectattr('state', 'eq', 'home') | map(attribute='entity_id') | list | count }}
-      state_class: measurement
-      icon: mdi:wifi
-  trigger:
-    - platform: time_pattern
-      seconds: "/10"
 - select:
     - name: Trash Day
       state: |
