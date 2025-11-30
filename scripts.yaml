@@ -115,7 +115,7 @@ ecobee_automation:
   - choose:
     - conditions:
       - condition: time
-        before: 09:00:00
+        before: '10:00:00'
       sequence:
       - action: climate.set_preset_mode
         data:
@@ -131,7 +131,7 @@ ecobee_automation:
           - climate.downstairs_ac_ha
     - conditions:
       - condition: time
-        after: 09:00:00
+        after: '10:00:00'
         before: '19:00:00'
       sequence:
       - action: climate.set_preset_mode
@@ -152,7 +152,7 @@ ecobee_automation:
         then:
         - action: climate.set_preset_mode
           data:
-            preset_mode: comfort
+            preset_mode: home
           target:
             entity_id: climate.office_ac_ha
         else:

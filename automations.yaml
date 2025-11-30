@@ -407,7 +407,7 @@
   description: ''
   triggers:
   - trigger: time
-    at: 09:00:00
+    at: '10:00:00'
   - trigger: time
     at: '19:00:00'
   - trigger: time
