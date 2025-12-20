@@ -95,5 +95,5 @@
     target_temp_low: 60
     target_temp_high: 90
   comfort:
-    target_temp_low: 68
+    target_temp_low: 72
     target_temp_high: 80
