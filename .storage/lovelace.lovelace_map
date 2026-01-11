@@ -57,9 +57,7 @@
                   "cards": [
                     {
                       "type": "tile",
-                      "entity": "switch.bedroom_grow_lights",
-                      "features_position": "bottom",
-                      "vertical": false
+                      "entity": "switch.bedroom_grow_lights"
                     },
                     {
                       "type": "tile",
@@ -67,15 +65,15 @@
                     },
                     {
                       "type": "tile",
-                      "entity": "switch.office_grow_light_1",
-                      "features_position": "bottom",
-                      "vertical": false
+                      "entity": "switch.office_grow_lamp"
                     },
                     {
                       "type": "tile",
-                      "entity": "switch.office_grow_light_2",
-                      "features_position": "bottom",
-                      "vertical": false
+                      "entity": "switch.office_grow_light_1"
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "switch.office_grow_light_2"
                     }
                   ]
                 },

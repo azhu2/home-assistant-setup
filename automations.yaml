@@ -52,7 +52,7 @@
   - data: {}
     action: script.indoor_cameras_off
     enabled: true
-  - action: script.1750553017670
+  - action: script.mini_split_schedule
     metadata: {}
     data: {}
   mode: single
@@ -417,7 +417,7 @@
     entity_id: zone.home
     above: 0
   actions:
-  - action: script.1750553017670
+  - action: script.mini_split_schedule
     metadata: {}
     data: {}
   mode: single
