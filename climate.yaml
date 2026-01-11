@@ -35,7 +35,7 @@
   min_temp: 60
   max_temp: 90
   cold_tolerance: 1.0
-  hot_tolerance: 1.0
+  hot_tolerance: 0.5
   precision: 0.1
   target_temp_step: 1.0
   # TODO Can this be templated?
@@ -58,7 +58,7 @@
   min_temp: 60
   max_temp: 90
   cold_tolerance: 1.0
-  hot_tolerance: 1.0
+  hot_tolerance: 0.5
   precision: 0.1
   target_temp_step: 1.0
   # TODO Can this be templated?
@@ -84,7 +84,7 @@
   min_temp: 60
   max_temp: 90
   cold_tolerance: 1.0
-  hot_tolerance: 1.0
+  hot_tolerance: 0.5
   precision: 0.1
   target_temp_step: 1.0
   # TODO Can this be templated?
