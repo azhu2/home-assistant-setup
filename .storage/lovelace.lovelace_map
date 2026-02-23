@@ -170,7 +170,7 @@
                       "camera_view": "live",
                       "fit_mode": "cover",
                       "type": "picture-glance",
-                      "title": "Offce",
+                      "title": "Office",
                       "camera_image": "camera.office_cam_high",
                       "entities": [
                         {
