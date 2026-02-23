@@ -2,9 +2,9 @@
   switches:
     garage_cam_recording:
       value_template: >
-        {{ is_state('select.garage_cam_recording_mode', 'Always') }}
+        {{ is_state('select.garage_cam_recording_mode', 'always') }}
       icon_template: >
-        {% if is_state('select.garage_cam_recording_mode', 'Always') %}
+        {% if is_state('select.garage_cam_recording_mode', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -14,18 +14,18 @@
         target:
           entity_id: select.garage_cam_recording_mode
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.garage_cam_recording_mode
         data:
-          option: Detections
+          option: detections
     family_room_cam_recording:
       value_template: >
-        {{ is_state('select.family_room_cam_recording_mode', 'Always') }}
+        {{ is_state('select.family_room_cam_recording_mode', 'always') }}
       icon_template: >
-        {% if is_state('select.family_room_cam_recording_mode', 'Always') %}
+        {% if is_state('select.family_room_cam_recording_mode', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -35,18 +35,18 @@
         target:
           entity_id: select.family_room_cam_recording_mode
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.family_room_cam_recording_mode
         data:
-          option: Never
+          option: never
     bedroom_cam_recording:
       value_template: >
-        {{ is_state('select.bedroom_cam_recording_mode', 'Always') }}
+        {{ is_state('select.bedroom_cam_recording_mode', 'always') }}
       icon_template: >
-        {% if is_state('select.bedroom_cam_recording_mode', 'Always') %}
+        {% if is_state('select.bedroom_cam_recording_mode', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -56,18 +56,18 @@
         target:
           entity_id: select.bedroom_cam_recording_mode
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.bedroom_cam_recording_mode
         data:
-          option: Never
+          option: never
     kitchen_cam_recording:
       value_template: >
-        {{ is_state('select.kitchen_cam_recording_mode', 'Always') }}
+        {{ is_state('select.kitchen_cam_recording_mode', 'always') }}
       icon_template: >
-        {% if is_state('select.kitchen_cam_recording_mode', 'Always') %}
+        {% if is_state('select.kitchen_cam_recording_mode', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -77,18 +77,18 @@
         target:
           entity_id: select.kitchen_cam_recording_mode
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.kitchen_cam_recording_mode
         data:
-          option: Never
+          option: never
     office_cam_recording:
       value_template: >
-        {{ is_state('select.office_cam_recording_mode', 'Always') }}
+        {{ is_state('select.office_cam_recording_mode', 'always') }}
       icon_template: >
-        {% if is_state('select.office_cam_recording_mode', 'Always') %}
+        {% if is_state('select.office_cam_recording_mode', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -98,18 +98,18 @@
         target:
           entity_id: select.office_cam_recording_mode
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.office_cam_recording_mode
         data:
-          option: Never
+          option: never
     living_room_cam_recording:
       value_template: >
-        {{ is_state('select.living_room_cam_recording_mode_2', 'Always') }}
+        {{ is_state('select.living_room_cam_recording_mode_2', 'always') }}
       icon_template: >
-        {% if is_state('select.living_room_cam_recording_mode_2', 'Always') %}
+        {% if is_state('select.living_room_cam_recording_mode_2', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -119,18 +119,18 @@
         target:
           entity_id: select.living_room_cam_recording_mode_2
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.living_room_cam_recording_mode_2
         data:
-          option: Never
+          option: never
     front_yard_cam_recording:
       value_template: >
-        {{ is_state('select.front_yard_cam_recording_mode_3', 'Always') }}
+        {{ is_state('select.front_yard_cam_recording_mode_3', 'always') }}
       icon_template: >
-        {% if is_state('select.front_yard_cam_recording_mode_3', 'Always') %}
+        {% if is_state('select.front_yard_cam_recording_mode_3', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -140,18 +140,18 @@
         target:
           entity_id: select.front_yard_cam_recording_mode_3
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.front_yard_cam_recording_mode_3
         data:
-          option: Detections
+          option: detections
     driveway_cam_recording:
       value_template: >
-        {{ is_state('select.driveway_cam_recording_mode_2', 'Always') }}
+        {{ is_state('select.driveway_cam_recording_mode_2', 'always') }}
       icon_template: >
-        {% if is_state('select.driveway_cam_recording_mode_2', 'Always') %}
+        {% if is_state('select.driveway_cam_recording_mode_2', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -161,18 +161,18 @@
         target:
           entity_id: select.driveway_cam_recording_mode_2
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.driveway_cam_recording_mode_2
         data:
-          option: Detections
+          option: detections
     backyard_cam_recording:
       value_template: >
-        {{ is_state('select.backyard_cam_recording_mode', 'Always') }}
+        {{ is_state('select.backyard_cam_recording_mode', 'always') }}
       icon_template: >
-        {% if is_state('select.backyard_cam_recording_mode', 'Always') %}
+        {% if is_state('select.backyard_cam_recording_mode', 'always') %}
           mdi:record-rec
         {% else %}
           mdi:record
@@ -182,13 +182,13 @@
         target:
           entity_id: select.backyard_cam_recording_mode
         data:
-          option: Always
+          option: always
       turn_off:
         service: select.select_option
         target:
           entity_id: select.backyard_cam_recording_mode
         data:
-          option: Detections
+          option: detections
     trash_day:
       friendly_name: Trash Day
       value_template: >
