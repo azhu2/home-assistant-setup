@@ -70,7 +70,7 @@
     target_temp_high: 90
   sleep:
     target_temp_low: 66
-    target_temp_high: 75
+    target_temp_high: 73
   comfort:
     target_temp_low: 68
     target_temp_high: 80
