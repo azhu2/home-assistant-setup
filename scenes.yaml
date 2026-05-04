@@ -65,6 +65,8 @@
       state: 'off'
     switch.office_grow_lamp:
       state: 'off'
+    switch.back_door_grow_lights:
+      state: 'off'
   metadata: {}
 - id: '1752214811371'
   name: Grow Lights On
@@ -78,5 +80,7 @@
     switch.office_grow_light_2:
       state: 'on'
     switch.office_grow_lamp:
+      state: 'on'
+    switch.back_door_grow_lights:
       state: 'on'
   metadata: {}
