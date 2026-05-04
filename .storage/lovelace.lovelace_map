@@ -233,13 +233,26 @@
                       ]
                     },
                     {
-                      "type": "picture-glance",
                       "camera_view": "live",
+                      "fit_mode": "cover",
+                      "type": "picture-glance",
                       "title": "Back Yard",
                       "camera_image": "camera.backyard_cam_high",
                       "entities": [
                         {
                           "entity": "switch.backyard_cam_recording"
+                        }
+                      ]
+                    },
+                    {
+                      "camera_view": "live",
+                      "fit_mode": "cover",
+                      "type": "picture-glance",
+                      "title": "Bedroom",
+                      "camera_image": "camera.bedroom_cam_high_resolution_channel",
+                      "entities": [
+                        {
+                          "entity": "switch.bedroom_cam_recording"
                         }
                       ]
                     }
