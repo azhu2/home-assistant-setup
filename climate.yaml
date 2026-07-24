@@ -47,7 +47,7 @@
     target_temp_high: 90
   comfort:
     target_temp_low: 68
-    target_temp_high: 80
+    target_temp_high: 82
 - platform: dual_smart_thermostat
   name: Bedroom AC (HA)
   heat_cool_mode: true
@@ -70,7 +70,7 @@
     target_temp_high: 90
   sleep:
     target_temp_low: 66
-    target_temp_high: 73
+    target_temp_high: 75
   comfort:
     target_temp_low: 68
     target_temp_high: 80
@@ -96,4 +96,4 @@
     target_temp_high: 90
   comfort:
     target_temp_low: 72
-    target_temp_high: 80
+    target_temp_high: 82
