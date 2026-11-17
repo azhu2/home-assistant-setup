@@ -152,7 +152,7 @@ mini_split_schedule:
         then:
         - action: climate.set_preset_mode
           data:
-            preset_mode: home
+            preset_mode: comfort
           target:
             entity_id: climate.office_ac_ha
         else:
