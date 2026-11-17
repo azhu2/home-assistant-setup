@@ -431,3 +431,22 @@
       entity_id:
       - scene.grow_lights_on
   mode: single
+- id: '1794915620968'
+  alias: Office Grow Light Button
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - event.bilresa_scroll_wheel_button_3
+    - event.bilresa_scroll_wheel_button_6
+    - event.bilresa_scroll_wheel_button_9
+  conditions: []
+  actions:
+  - action: homeassistant.toggle
+    metadata: {}
+    target:
+      entity_id:
+      - switch.office_grow_light_1
+      - switch.office_grow_light_2
+    data: {}
+  mode: single
