@@ -440,13 +440,22 @@
     - event.bilresa_scroll_wheel_button_3
     - event.bilresa_scroll_wheel_button_6
     - event.bilresa_scroll_wheel_button_9
-  conditions: []
+    not_from:
+    - unavailable
+    - unknown
+    not_to:
+    - unavailable
+    - unknown
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.to_state.attributes.event_type in [''multi_press_1'',
+      ''initial_press''] }}
+
+      '
   actions:
   - action: homeassistant.toggle
-    metadata: {}
     target:
       entity_id:
       - switch.office_grow_light_1
       - switch.office_grow_light_2
-    data: {}
   mode: single
