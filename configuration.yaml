@@ -29,7 +29,6 @@ media_player: !include media_players.yaml
 scene: !include scenes.yaml
 script: !include scripts.yaml
 sensor: !include sensors.yaml
-switch: !include switches.yaml
 template: !include templates.yaml
 generic_hygrostat: !include generic_hygrostat.yaml
 climate: !include climate.yaml

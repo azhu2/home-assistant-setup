@@ -269,3 +269,143 @@
     - name: Thermostat Cooling
       state: |
         {{ is_state_attr('climate.ecobee_thermostat', 'hvac_action', 'cooling') }}
+- switch:
+  - turn_on:
+    - target:
+        entity_id:
+        - select.garage_cam_recording_mode
+      data:
+        option: always
+      action: select.select_option
+    turn_off:
+    - target:
+        entity_id:
+        - select.garage_cam_recording_mode
+      data:
+        option: detections
+      action: select.select_option
+    default_entity_id: switch.garage_cam_recording
+    icon: "{% if is_state('select.garage_cam_recording_mode', 'always') %}\n  mdi:record-rec\n{%
+      else %}\n  mdi:record\n{% endif %}"
+    state: '{{ is_state(''select.garage_cam_recording_mode'', ''always'') }}'
+    name: garage_cam_recording
+- switch:
+  - turn_on:
+    - target:
+        entity_id:
+        - select.family_room_cam_recording_mode
+      data:
+        option: always
+      action: select.select_option
+    turn_off:
+    - target:
+        entity_id:
+        - select.family_room_cam_recording_mode
+      data:
+        option: never
+      action: select.select_option
+    default_entity_id: switch.family_room_cam_recording
+    icon: "{% if is_state('select.family_room_cam_recording_mode', 'always') %}\n
+      \ mdi:record-rec\n{% else %}\n  mdi:record\n{% endif %}"
+    state: '{{ is_state(''select.family_room_cam_recording_mode'', ''always'') }}'
+    name: family_room_cam_recording
+- switch:
+  - turn_on:
+    - target:
+        entity_id:
+        - select.bedroom_cam_recording_mode
+      data:
+        option: always
+      action: select.select_option
+    turn_off:
+    - target:
+        entity_id:
+        - select.bedroom_cam_recording_mode
+      data:
+        option: never
+      action: select.select_option
+    default_entity_id: switch.bedroom_cam_recording
+    icon: "{% if is_state('select.bedroom_cam_recording_mode', 'always') %}\n  mdi:record-rec\n{%
+      else %}\n  mdi:record\n{% endif %}"
+    state: '{{ is_state(''select.bedroom_cam_recording_mode'', ''always'') }}'
+    name: bedroom_cam_recording
+- switch:
+  - turn_on:
+    - target:
+        entity_id:
+        - select.kitchen_cam_recording_mode
+      data:
+        option: always
+      action: select.select_option
+    turn_off:
+    - target:
+        entity_id:
+        - select.kitchen_cam_recording_mode
+      data:
+        option: never
+      action: select.select_option
+    default_entity_id: switch.kitchen_cam_recording
+    icon: "{% if is_state('select.kitchen_cam_recording_mode', 'always') %}\n  mdi:record-rec\n{%
+      else %}\n  mdi:record\n{% endif %}"
+    state: '{{ is_state(''select.kitchen_cam_recording_mode'', ''always'') }}'
+    name: kitchen_cam_recording
+- switch:
+  - turn_on:
+    - target:
+        entity_id:
+        - select.office_cam_recording_mode
+      data:
+        option: always
+      action: select.select_option
+    turn_off:
+    - target:
+        entity_id:
+        - select.office_cam_recording_mode
+      data:
+        option: never
+      action: select.select_option
+    default_entity_id: switch.office_cam_recording
+    icon: "{% if is_state('select.office_cam_recording_mode', 'always') %}\n  mdi:record-rec\n{%
+      else %}\n  mdi:record\n{% endif %}"
+    state: '{{ is_state(''select.office_cam_recording_mode'', ''always'') }}'
+    name: office_cam_recording
+- switch:
+  - turn_on:
+    - target:
+        entity_id:
+        - select.living_room_cam_recording_mode_2
+      data:
+        option: always
+      action: select.select_option
+    turn_off:
+    - target:
+        entity_id:
+        - select.living_room_cam_recording_mode_2
+      data:
+        option: never
+      action: select.select_option
+    default_entity_id: switch.living_room_cam_recording
+    icon: "{% if is_state('select.living_room_cam_recording_mode_2', 'always') %}\n
+      \ mdi:record-rec\n{% else %}\n  mdi:record\n{% endif %}"
+    state: '{{ is_state(''select.living_room_cam_recording_mode_2'', ''always'') }}'
+    name: living_room_cam_recording
+- switch:
+  - turn_on:
+    - target:
+        entity_id:
+        - select.backyard_cam_recording_mode
+      data:
+        option: always
+      action: select.select_option
+    turn_off:
+    - target:
+        entity_id:
+        - select.backyard_cam_recording_mode
+      data:
+        option: detections
+      action: select.select_option
+    default_entity_id: switch.backyard_cam_recording
+    icon: "{% if is_state('select.backyard_cam_recording_mode', 'always') %}\n  mdi:record-rec\n{%
+      else %}\n  mdi:record\n{% endif %}"
+    state: '{{ is_state(''select.backyard_cam_recording_mode'', ''always'') }}'
+    name: backyard_cam_recording
