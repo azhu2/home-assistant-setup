@@ -154,38 +154,6 @@
     entity_id: switch.front_door_lights
     domain: switch
   mode: single
-- id: '1673047879540'
-  alias: Trash Day
-  description: ''
-  trigger:
-  - platform: calendar
-    event: start
-    offset: 0:0:0
-    entity_id: calendar.trash_schedule
-  - platform: calendar
-    event: end
-    offset: 0:0:0
-    entity_id: calendar.trash_schedule
-  condition: []
-  action:
-  - choose:
-    - conditions:
-      - condition: template
-        value_template: '{{ trigger.event == ''start'' }}'
-      sequence:
-      - service: select.select_option
-        metadata: {}
-        data:
-          option: Trash Day
-        target:
-          entity_id: select.trash_day
-    default:
-    - service: select.select_option
-      data:
-        option: Not Trash Day
-      target:
-        entity_id: select.trash_day
-  mode: single
 - id: '1678660146641'
   alias: Sync Kitchen Lights
   description: ''
@@ -279,48 +247,6 @@
     data: {}
     target:
       entity_id: climate.ecobee_thermostat_2
-  mode: single
-- id: '1702174018759'
-  alias: Humidifier Off
-  description: ''
-  trigger:
-  - platform: device
-    type: turned_off
-    device_id: 35220600519dfb1ad7235efc613b084f
-    entity_id: a2d44d0527b58da280b2d3e7408aac32
-    domain: humidifier
-  condition: []
-  action:
-  - service: light.turn_on
-    data:
-      rgb_color:
-      - 254
-      - 32
-      - 0
-      brightness_pct: 75
-    target:
-      entity_id: light.humidifier_mood_light
-  mode: single
-- id: '1702174102917'
-  alias: Humidifier On
-  description: ''
-  trigger:
-  - platform: device
-    type: turned_on
-    device_id: 35220600519dfb1ad7235efc613b084f
-    entity_id: a2d44d0527b58da280b2d3e7408aac32
-    domain: humidifier
-  condition: []
-  action:
-  - service: light.turn_on
-    data:
-      rgb_color:
-      - 32
-      - 255
-      - 0
-      brightness_pct: 100
-    target:
-      entity_id: light.humidifier_mood_light
   mode: single
 - id: '1715152774221'
   alias: Update Ecobee Schedule Hourly
@@ -458,4 +384,289 @@
       entity_id:
       - switch.office_grow_light_1
       - switch.office_grow_light_2
+  mode: single
+- id: '1795960650813'
+  alias: Fan On Office
+  triggers:
+  - trigger: air_quality.co2_crossed_threshold
+    target:
+      entity_id: sensor.office_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: above
+        value:
+          number: 1000
+  - trigger: air_quality.pm25_crossed_threshold
+    target:
+      entity_id: sensor.office_alpstuga_pm2_5
+    options:
+      threshold:
+        type: above
+        value:
+          number: 50
+  conditions:
+  - condition: state
+    entity_id: climate.office_ac
+    state:
+    - 'off'
+    attribute: hvac_action
+  actions:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id:
+      - climate.office_ac_ha
+    data:
+      hvac_mode: fan_only
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.office_ac
+    data:
+      hvac_mode: fan_only
+    enabled: true
+  mode: single
+- id: '1795960692362'
+  alias: Fan On Bedroom
+  description: ''
+  triggers:
+  - trigger: air_quality.co2_crossed_threshold
+    target:
+      entity_id: sensor.bedroom_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: above
+        value:
+          number: 1000
+  - trigger: air_quality.pm25_crossed_threshold
+    target:
+      entity_id: sensor.bedroom_alpstuga_pm2_5
+    options:
+      threshold:
+        type: above
+        value:
+          number: 50
+  conditions:
+  - condition: state
+    entity_id: climate.bedroom_ac
+    state:
+    - 'off'
+    attribute: hvac_action
+  actions:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.bedroom_ac_ha
+    data:
+      hvac_mode: fan_only
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.bedroom_ac
+    data:
+      hvac_mode: fan_only
+  mode: single
+- id: '1795960736241'
+  alias: Fan On Downstairs
+  description: ''
+  triggers:
+  - trigger: air_quality.co2_crossed_threshold
+    target:
+      entity_id: sensor.downstairs_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: above
+        value:
+          number: 1000
+  - trigger: air_quality.pm25_crossed_threshold
+    target:
+      entity_id: sensor.downstairs_alpstuga_pm2_5
+    options:
+      threshold:
+        type: above
+        value:
+          number: 50
+  conditions:
+  - condition: state
+    entity_id: climate.downstairs_ac
+    state:
+    - 'off'
+    attribute: hvac_action
+  actions:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.downstairs_ac_ha
+    data:
+      hvac_mode: fan_only
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.downstairs_ac
+    data:
+      hvac_mode: fan_only
+  mode: single
+- id: '1795961899157'
+  alias: Fan Off Office
+  triggers:
+  - trigger: air_quality.co2_crossed_threshold
+    target:
+      entity_id: sensor.office_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: below
+        value:
+          number: 1000
+  - trigger: air_quality.pm25_crossed_threshold
+    target:
+      entity_id: sensor.office_alpstuga_pm2_5
+    options:
+      threshold:
+        type: below
+        value:
+          number: 50
+  conditions:
+  - condition: air_quality.is_co2_value
+    target:
+      entity_id: sensor.office_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: below
+        value:
+          number: 1000
+  - condition: air_quality.is_pm25_value
+    target:
+      entity_id: sensor.office_alpstuga_pm2_5
+    options:
+      threshold:
+        type: below
+        value:
+          number: 50
+  - condition: climate.is_hvac_mode
+    target:
+      entity_id: climate.office_ac
+    options:
+      hvac_mode:
+      - fan_only
+  actions:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.office_ac
+    data:
+      hvac_mode: 'off'
+  - delay:
+      seconds: 1
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.office_ac_ha
+    data:
+      hvac_mode: heat_cool
+  mode: single
+- id: '1795961969087'
+  alias: Fan Off Bedroom
+  description: ''
+  triggers:
+  - trigger: air_quality.co2_crossed_threshold
+    target:
+      entity_id: sensor.bedroom_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: below
+        value:
+          number: 1000
+  - trigger: air_quality.pm25_crossed_threshold
+    target:
+      entity_id: sensor.bedroom_alpstuga_pm2_5
+    options:
+      threshold:
+        type: below
+        value:
+          number: 50
+  conditions:
+  - condition: air_quality.is_co2_value
+    target:
+      entity_id: sensor.bedroom_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: below
+        value:
+          number: 1000
+  - condition: air_quality.is_pm25_value
+    target:
+      entity_id: sensor.bedroom_alpstuga_pm2_5
+    options:
+      threshold:
+        type: below
+        value:
+          number: 50
+  - condition: climate.is_hvac_mode
+    target:
+      entity_id: climate.bedroom_ac
+    options:
+      hvac_mode:
+      - fan_only
+  actions:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.bedroom_ac
+    data:
+      hvac_mode: 'off'
+  - delay:
+      seconds: 1
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.bedroom_ac_ha
+    data:
+      hvac_mode: heat_cool
+  mode: single
+- id: '1795962092548'
+  alias: Fan Off Downstairs
+  description: ''
+  triggers:
+  - trigger: air_quality.co2_crossed_threshold
+    target:
+      entity_id: sensor.downstairs_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: below
+        value:
+          number: 1000
+  - trigger: air_quality.pm25_crossed_threshold
+    target:
+      entity_id: sensor.downstairs_alpstuga_pm2_5
+    options:
+      threshold:
+        type: below
+        value:
+          number: 50
+  conditions:
+  - condition: air_quality.is_co2_value
+    target:
+      entity_id: sensor.downstairs_alpstuga_carbon_dioxide
+    options:
+      threshold:
+        type: below
+        value:
+          number: 1000
+  - condition: air_quality.is_pm25_value
+    target:
+      entity_id: sensor.downstairs_alpstuga_pm2_5
+    options:
+      threshold:
+        type: below
+        value:
+          number: 50
+  - condition: climate.is_hvac_mode
+    target:
+      entity_id: climate.downstairs_ac
+    options:
+      hvac_mode:
+      - fan_only
+  actions:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.downstairs_ac
+    data:
+      hvac_mode: 'off'
+  - delay:
+      seconds: 1
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.downstairs_ac_ha
+    data:
+      hvac_mode: heat_cool
   mode: single
