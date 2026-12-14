@@ -67,46 +67,6 @@ indoor_cameras_on:
       - switch.office_cam_recording
   mode: restart
   icon: mdi:camera
-ecobee_automation:
-  alias: Set Ecobee Preset
-  sequence:
-  - choose:
-    - conditions:
-      - condition: time
-        before: 05:00:00
-      sequence:
-      - service: climate.set_preset_mode
-        target:
-          entity_id: climate.ecobee_thermostat_2
-        data:
-          preset_mode: Late Night
-    - conditions:
-      - condition: time
-        after: 05:00:00
-        before: 09:00:00
-      sequence:
-      - service: climate.set_preset_mode
-        target:
-          entity_id: climate.ecobee_thermostat_2
-        data:
-          preset_mode: sleep
-    - conditions:
-      - condition: time
-        after: '18:00:00'
-      sequence:
-      - service: climate.set_preset_mode
-        target:
-          entity_id: climate.ecobee_thermostat_2
-        data:
-          preset_mode: Evening
-    default:
-    - service: climate.set_preset_mode
-      target:
-        entity_id: climate.ecobee_thermostat_2
-      data:
-        preset_mode: home
-  mode: single
-  icon: mdi:thermometer-auto
 mini_split_schedule:
   sequence:
   - condition: numeric_state

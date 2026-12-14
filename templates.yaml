@@ -3,14 +3,6 @@
       state: |
         {{ expand(integration_entities('cast')) | selectattr('state', '!=', 'off') | map(attribute='entity_id') | reject('eq', 'media_player.xbr_55x900e') | list | count }}
       state_class: measurement
-- binary_sensor:
-    - name: Thermostat Heating
-      state: |
-        {{ is_state_attr('climate.ecobee_thermostat', 'hvac_action', 'heating') }}
-- binary_sensor:
-    - name: Thermostat Cooling
-      state: |
-        {{ is_state_attr('climate.ecobee_thermostat', 'hvac_action', 'cooling') }}
 - name: Bedroom Cam Recording
   unique_id: bedroom_cam_recording
   use_blueprint:
