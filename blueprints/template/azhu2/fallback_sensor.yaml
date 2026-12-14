@@ -1,0 +1,77 @@
+blueprint:
+  name: Fallback Sensor
+  description: >
+    Sets a primary and secondary sensor to use as fallback
+    if primary is unavailable, stale, or invalid value
+  domain: template
+  input:
+    primary_sensor:
+      name: Primary Sensor
+      selector:
+        entity:
+          domain: sensor
+    fallback_sensor:
+      name: Fallback Sensor
+      selector:
+        entity:
+          domain: sensor
+    max_age_sec:
+      name: Max Age (seconds)
+      description: Maximum allowed age of sensor measurement before fallback
+      default: 900
+      selector:
+        number:
+          unit_of_measurement: seconds
+    min_value:
+      name: Minimum Valid Value
+      description: Sensors values below this number are considered invalid
+      selector:
+        number:
+    device_class:
+      name: Device Class
+      description: Device class of the sensor
+      selector:
+        device_class:
+          domain: sensor
+    state_class:
+      name: State Class
+      description: State class for long-term statistics
+      selector:
+        state_class:
+    unit_of_measurement:
+      name: Unit of Measurement
+      description: Unit of measurement for the sensor
+      selector:
+        unit_of_measurement:
+          context:
+            filter_device_class: device_class
+            filter_state_class: state_class      
+
+variables:
+  primary_sensor: !input primary_sensor
+  fallback_sensor: !input fallback_sensor
+  max_age_sec: !input max_age_sec
+  min_value: !input min_value
+
+sensor:
+  - unit_of_measurement: !input unit_of_measurement
+    device_class: !input device_class
+    state_class: !input state_class
+    state: >
+        {% set primary_valid = has_value(primary_sensor) and (now() - states[primary_sensor].last_reported).total_seconds() < max_age_sec and (min_value is none or (states(primary_sensor) | float(0)) > min_value) %}
+        {% set fallback_valid = has_value(fallback_sensor) and (now() - states[fallback_sensor].last_reported).total_seconds() < max_age_sec and (min_value is none or (states(fallback_sensor) | float(0)) > min_value) %}
+        {% if primary_valid %}
+          {{ states(primary_sensor) }}
+        {% elif fallback_valid %}
+          {{ states(fallback_sensor) }}
+        {% else %}
+          unavailable
+        {% endif %}
+    attributes:
+      primary_active: >
+        {% set primary_valid = has_value(primary_sensor) and (now() - states[primary_sensor].last_reported).total_seconds() < max_age_sec and (min_value is none or (states(primary_sensor) | float(0)) > min_value) %}
+        {{ primary_valid }}
+      fallback_active: >
+        {% set primary_valid = has_value(primary_sensor) and (now() - states[primary_sensor].last_reported).total_seconds() < max_age_sec and (min_value is none or (states(primary_sensor) | float(0)) > min_value) %}
+        {% set fallback_valid = has_value(fallback_sensor) and (now() - states[fallback_sensor].last_reported).total_seconds() < max_age_sec and (min_value is none or (states(fallback_sensor) | float(0)) > min_value) %}
+        {{ not primary_valid and fallback_valid }}
