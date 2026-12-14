@@ -18,3 +18,9 @@
 !.storage/
 .storage/*
 !.storage/lovelace.lovelace_map
+
+!blueprints
+blueprints/*
+!blueprints/template/
+blueprints/template/*
+!blueprints/template/azhu2/

@@ -1,0 +1,33 @@
+blueprint:
+  name: Camera Recording Switch
+  description: >
+    Exposes a camera recording mode select entity (always vs never) as a switch.
+    Designed for Unifi Protect cameras.
+  domain: template
+  input:
+    select_entity:
+      name: Camrea recording mode select entity
+      selector:
+        entity:
+          domain: select
+
+variables:
+  select_entity: !input select_entity
+
+switch:
+  - state: "{{ is_state(select_entity, 'always') }}"
+    availability: "{{ has_value(select_entity) }}"
+    icon: "{{ 'mdi:record-rec' if is_state(select_entity, 'always') else 'mdi:record' }}"
+    turn_on:
+      - action: select.select_option
+        target:
+          entity_id: "{{ select_entity }}"
+        data:
+          option: always
+    turn_off:
+      - action: select.select_option
+        target:
+          entity_id: "{{ select_entity }}"
+        data:
+          option: never
+
