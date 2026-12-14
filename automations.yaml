@@ -134,9 +134,9 @@
   triggers:
   - trigger: state
     entity_id:
-    - sensor.uck_g2_plus_uptime
+    - device_tracker.uck_g2_plus
     from:
-    - unavailable
+    - not_home
   conditions: []
   actions:
   - action: homeassistant.reload_config_entry
