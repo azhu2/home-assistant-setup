@@ -134,8 +134,9 @@
   triggers:
   - trigger: state
     entity_id:
-    - switch.uck_g2_plus_analytics_enabled
-    from: unavailable
+    - sensor.uck_g2_plus_uptime
+    from:
+    - unavailable
   conditions: []
   actions:
   - action: homeassistant.reload_config_entry
