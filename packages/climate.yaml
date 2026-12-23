@@ -22,6 +22,7 @@ homeassistant:
         target_temp_high: 82
 
 template:
+  # Use fallback sensors if Alpstugas drop
   - name: Office Temperature Normalized
     use_blueprint:
       path: azhu2/fallback_sensor.yaml
@@ -54,6 +55,63 @@ template:
         device_class: temperature
         state_class: measurement
         unit_of_measurement: °F
+
+  # Convert smart_dual_thermostat temp range to a single on/off AC/heat for smartIR
+  # Needed because we don't want to use the mini-split's own thermometer, so set
+  # target temps with enough clearance to account for different readings
+  - name: Office Heat Toggle
+    unique_id: office_heat_toggle
+    use_blueprint:
+      path: azhu2/smart_ir_climate_mode_toggle.yaml
+      input:
+        climate_entity: climate.office_ac
+        hvac_mode: heat
+        target_temperature: 76
+
+  - name: Office AC Toggle
+    unique_id: office_ac_toggle
+    use_blueprint:
+      path: azhu2/smart_ir_climate_mode_toggle.yaml
+      input:
+        climate_entity: climate.office_ac
+        hvac_mode: cool
+        target_temperature: 74
+
+  - name: Bedroom Heat Toggle
+    unique_id: bedroom_heat_toggle
+    use_blueprint:
+      path: azhu2/smart_ir_climate_mode_toggle.yaml
+      input:
+        climate_entity: climate.bedroom_ac
+        hvac_mode: heat
+        target_temperature: 76
+
+  - name: Bedroom AC Toggle
+    unique_id: bedroom_ac_toggle
+    use_blueprint:
+      path: azhu2/smart_ir_climate_mode_toggle.yaml
+      input:
+        climate_entity: climate.bedroom_ac
+        hvac_mode: cool
+        target_temperature: 68
+
+  - name: Downstairs Heat Toggle
+    unique_id: downstairs_heat_toggle
+    use_blueprint:
+      path: azhu2/smart_ir_climate_mode_toggle.yaml
+      input:
+        climate_entity: climate.downstairs_ac
+        hvac_mode: heat
+        target_temperature: 80
+
+  - name: Downstairs AC Toggle
+    unique_id: downstairs_ac_toggle
+    use_blueprint:
+      path: azhu2/smart_ir_climate_mode_toggle.yaml
+      input:
+        climate_entity: climate.downstairs_ac
+        hvac_mode: cool
+        target_temperature: 74
 
 climate:
   - platform: smartir

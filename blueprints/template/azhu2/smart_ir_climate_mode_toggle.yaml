@@ -1,0 +1,48 @@
+blueprint:
+  name: SmartIR Climate Mode Toggle
+  description: Exposes a specific HVAC mode and target temperature on a SmartIR climate entity as a template switch.
+  domain: template
+  input:
+    climate_entity:
+      name: Climate Entity
+      selector:
+        entity:
+          domain: climate
+    hvac_mode:
+      name: HVAC Mode
+      selector:
+        select:
+          options:
+            - heat
+            - cool
+    target_temperature:
+      name: Target Temperature
+      default: 70
+      selector:
+        number:
+          min: 60
+          max: 90
+          unit_of_measurement: °F
+
+variables:
+  target_ac: !input climate_entity
+  mode: !input hvac_mode
+  temp: !input target_temperature
+
+switch:
+  state: >
+    {{ state_attr(target_ac, 'hvac_action') != 'off' and state_attr(target_ac, 'hvac_mode') == mode }}
+  turn_on:
+    - action: climate.set_temperature
+      target:
+        entity_id: "{{ target_ac }}"
+      data:
+        hvac_mode: "{{ mode }}"
+        temperature: "{{ temp }}"
+  turn_off:
+    - action: climate.set_hvac_mode
+      target:
+        entity_id: "{{ target_ac }}"
+      data:
+        hvac_mode: "off"
+
