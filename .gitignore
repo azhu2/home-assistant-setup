@@ -5,15 +5,11 @@
 
 !configuration.yaml
 !automations.yaml
-!input_texts.yaml
 !media_players.yaml
 !scenes.yaml
 !scripts.yaml
 !sensors.yaml
-!switches.yaml
 !templates.yaml
-!generic_hygrostat.yaml
-!climate.yaml
 
 !.storage/
 .storage/*
