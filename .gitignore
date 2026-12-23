@@ -24,3 +24,5 @@ blueprints/*
 !blueprints/template/
 blueprints/template/*
 !blueprints/template/azhu2/
+
+!packages/

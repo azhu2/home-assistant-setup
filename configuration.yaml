@@ -1,7 +1,8 @@
 # Loads default set of integrations. Do not remove.
 default_config:
 
-homeassistant: !include basic_info.yaml
+homeassistant:
+  packages: !include_dir_named packages
 
 # Text to speech
 tts:
@@ -23,4 +24,3 @@ scene: !include scenes.yaml
 script: !include scripts.yaml
 sensor: !include sensors.yaml
 template: !include templates.yaml
-climate: !include climate.yaml
