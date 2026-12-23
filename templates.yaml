@@ -39,6 +39,12 @@
     path: azhu2/camera_recording_switch.yaml
     input:
       select_entity: select.backyard_cam_recording_mode
+- name: Office Cam Recording
+  unique_id: office_cam_recording
+  use_blueprint:
+    path: azhu2/camera_recording_switch.yaml
+    input:
+      select_entity: select.office_cam_recording_mode
 - name: Downstairs Temperature Normalized
   use_blueprint:
     path: azhu2/fallback_sensor.yaml
